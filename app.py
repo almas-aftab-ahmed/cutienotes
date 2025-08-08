@@ -213,7 +213,7 @@ if page == "Write":
             else:
                 add_note(title.strip(), content.strip(), mood, uploaded_file)
                 st.success("Saved! Your note is snug in the CutieNotes box 💕")
-                st.experimental_rerun()
+                st.rerun()
 
 elif page == "Notes":
     st.header("Your notes ✨")
@@ -247,11 +247,11 @@ elif page == "Notes":
                         if st.button("Save changes", key=f"save_{nid}"):
                             update_note(nid, new_title, new_content, new_mood)
                             st.success("Updated ✨")
-                            st.experimental_rerun()
+                            st.rerun()
                 if c2.button("Delete", key=f"del_{nid}"):
                     delete_note(nid)
                     st.success("Deleted 💔")
-                    st.experimental_rerun()
+                    st.rerun()
                 c3.write("")  # placeholder
             st.markdown('</div>', unsafe_allow_html=True)
 
@@ -264,7 +264,7 @@ elif page == "Todos":
             if t.strip():
                 add_todo(t.strip())
                 st.success("Added 🎀")
-                st.experimental_rerun()
+                st.rerun()
             else:
                 st.warning("Write something first.")
 
@@ -278,11 +278,11 @@ elif page == "Todos":
             new_state = cols[0].checkbox("", value=checked, key=f"cb_{tid}")
             if new_state != checked:
                 set_todo_done(tid, new_state)
-                st.experimental_rerun()
+                st.rerun()
             cols[1].write(f"✅ {text}" if new_state else text)
             if cols[2].button("🗑️", key=f"tdel_{tid}"):
                 delete_todo(tid)
-                st.experimental_rerun()
+                st.rerun()
 
 elif page == "Countdown":
     st.header("Countdowns & special dates 🎈")
@@ -296,7 +296,7 @@ elif page == "Countdown":
             else:
                 add_event(label.strip(), event_date.isoformat())
                 st.success("Event added 💝")
-                st.experimental_rerun()
+                st.rerun()
 
     events = get_events()
     if not events:
@@ -314,7 +314,7 @@ elif page == "Countdown":
                 st.markdown(f"**{label}** — {d_obj.strftime('%b %d, %Y')} — {abs(days)} days ago 💭")
             if st.button("Delete", key=f"edel_{eid}"):
                 delete_event(eid)
-                st.experimental_rerun()
+                st.rerun()
 
 elif page == "Settings":
     st.header("Settings & extras 🛠️")
